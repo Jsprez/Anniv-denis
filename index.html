@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Anniversaire Denis - 52 ans !</title>
+    <style>
+        /* === STYLE RÉTRO SANG ET OR (ANNÉES 70) === */
+        body {
+            background-color: #fdf3c7; /* Jaune très pâle vintage */
+            color: #331005;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ed1c24, #ffde00); /* Sang et Or */
+            padding: 3rem 1rem;
+            text-align: center;
+            color: white;
+            border-bottom: 8px solid #331005;
+            text-shadow: 3px 3px 0px #331005;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 { 
+            font-size: 3.5rem; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            margin: 0;
+        }
+
+        h2.subtitle {
+            font-size: 1.5rem;
+            margin-top: 10px;
+            color: #fff;
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: 3rem auto; 
+            padding: 0 1rem; 
+        }
+
+        .card { 
+            background: white; 
+            border: 4px solid #ed1c24; /* Rouge Lens */
+            border-radius: 12px; 
+            padding: 2.5rem; 
+            margin-bottom: 2.5rem; 
+            box-shadow: 10px 10px 0px #ffde00; /* Ombre jaune rétro */
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 12px 12px 0px #ffde00;
+        }
+
+        .card h2 { 
+            color: #ed1c24; 
+            border-bottom: 2px dashed #ffde00;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* COMPTEUR */
+        .counter-box { 
+            display: flex; 
+            justify-content: space-between; 
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .counter-item { 
+            background: #ed1c24; 
+            color: white; 
+            padding: 1.5rem; 
+            border-radius: 8px; 
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 5px 5px 0px #331005;
+        }
+
+        .number { 
+            font-size: 2.5rem; 
+            display: block; 
+            color: #ffde00; 
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0px #331005;
+        }
+
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 15px; padding-left: 30px; position: relative; font-size: 1.1rem; line-height: 1.5;}
+        li::before { content: '⚽'; position: absolute; left: 0; font-size: 1.2rem; }
+
+        .strong-rc { color: #ed1c24; font-weight: bold; font-size: 1.2rem;}
+
+        /* CANVAS POUR CONFETTIS */
+        #confetti-canvas { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            pointer-events: none; 
+            z-index: 9999; 
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .counter-item { min-width: 40%; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="header">
+        <h1>Joyeux Anniversaire Denis !</h1>
+        <h2 class="subtitle">52 ans de légende (1974 - 2026)</h2>
+    </div>
+    
+    <div class="container">
+        <div class="card" style="text-align: center;">
+            <h2 style="border: none;">52 ans, c'est exactement...</h2>
+            <div class="counter-box">
+                <div class="counter-item"><span class="number" id="jours">0</span> Jours</div>
+                <div class="counter-item"><span class="number" id="heures">0</span> Heures</div>
+                <div class="counter-item"><span class="number" id="minutes">0</span> Minutes</div>
+                <div class="counter-item"><span class="number" id="secondes">0</span> Secondes</div>
+            </div>
+            <p style="margin-top: 20px; font-style: italic;">...de passion, de souvenirs et de matchs du Racing !</p>
+        </div>
+
+        <div class="card">
+            <h2>❤️ Sang et Or : L'année de ta naissance</h2>
+            <p>Sais-tu ce qu'il s'est passé au <strong>RC Lens</strong> en 1974, l'année de ton arrivée sur terre ?</p>
+            <p>C'est exactement cette année-là qu'un certain <span class="strong-rc">Daniel Leclercq</span>, surnommé "Le Grand Blond", a posé ses valises au Racing Club de Lens ! Il deviendra l'une des plus grandes légendes du club, d'abord en tant que joueur emblématique, puis comme le célèbre entraîneur qui emmènera les Sang et Or vers le titre de Champion de France en 1998. Ton année de naissance est définitivement un grand cru !</p>
+        </div>
+
+        <div class="card">
+            <h2>🌍 Dans le monde en Février 1974</h2>
+            <ul>
+                <li>La sonde spatiale américaine <em>Mariner 10</em> réalise le tout premier survol de la planète Vénus.</li>
+                <li>Le 28 février, des élections générales majeures bouleversent le paysage politique au Royaume-Uni.</li>
+                <li>En France, Georges Pompidou vit ses dernières semaines en tant que Président de la République avant que Valéry Giscard d'Estaing ne lui succède quelques mois plus tard.</li>
+                <li>Le groupe suédois ABBA s'apprête à gagner l'Eurovision avec "Waterloo", marquant le début de l'ère Disco !</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🎂 Nés un 27 février (comme toi !)</h2>
+            <ul>
+                <li><strong>Thomas Pesquet</strong> (né en 1978) - Tu partages ton anniversaire avec notre astronaute national !</li>
+                <li><strong>Elizabeth Taylor</strong> (née en 1932) - L'immense légende aux yeux violet du cinéma hollywoodien.</li>
+                <li><strong>John Steinbeck</strong> (né en 1902) - Célèbre écrivain américain, auteur des <em>Raisins de la colère</em>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. LOGIQUE DU COMPTEUR TEMPS RÉEL ---
+        // Date de naissance : 27 Février 1974 à 00:00:00
+        const birthDate = new Date(1974, 1, 27, 0, 0, 0); // Le mois est indexé sur 0 (1 = Février)
+        
+        function updateCounter() {
+            const now = new Date();
+            const diffTime = Math.abs(now - birthDate);
+            
+            // Calculs totaux depuis la naissance
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            const diffHours = Math.floor(diffTime / (1000 * 60 * 60));
+            const diffMinutes = Math.floor(diffTime / (1000 * 60));
+            const diffSeconds = Math.floor(diffTime / 1000);
+            
+            // Affichage avec formatage (séparateur de milliers)
+            document.getElementById('jours').innerText = diffDays.toLocaleString('fr-FR');
+            document.getElementById('heures').innerText = diffHours.toLocaleString('fr-FR');
+            document.getElementById('minutes').innerText = diffMinutes.toLocaleString('fr-FR');
+            document.getElementById('secondes').innerText = diffSeconds.toLocaleString('fr-FR');
+        }
+        
+        // Mettre à jour toutes les secondes
+        setInterval(updateCounter, 1000);
+        updateCounter(); // Lancement immédiat
+
+        // --- 2. LOGIQUE DES CONFETTIS SANG ET OR ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const confetti = [];
+        // Couleurs : Rouge, Jaune, Blanc, Noir (couleurs du ballon/du club)
+        const colors = ['#ed1c24', '#ffde00', '#ffffff', '#222222']; 
+
+        for (let i = 0; i < 150; i++) {
+            confetti.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                r: Math.random() * 6 + 3,
+                dx: Math.random() * 2 - 1,
+                dy: Math.random() * 3 + 2,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            });
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confetti.forEach(c => {
+                ctx.beginPath();
+                ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+                ctx.fillStyle = c.color;
+                ctx.fill();
+                
+                // Mouvement
+                c.y += c.dy;
+                c.x += c.dx;
+                
+                // Si le confetti tombe en bas, on le replace en haut
+                if (c.y > canvas.height) {
+                    c.y = -10;
+                    c.x = Math.random() * canvas.width;
+                }
+            });
+            requestAnimationFrame(drawConfetti);
+        }
+        drawConfetti();
+
+        // Redimensionner le canvas si on change la taille de la fenêtre
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
